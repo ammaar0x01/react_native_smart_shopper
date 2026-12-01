@@ -10,6 +10,7 @@ import {
   FlatList,
   Alert,
   Platform,
+  Linking, 
   useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,7 +19,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
+import Head from "expo-router/head";
+
 import { GlobalStyles } from '@/global.styles';
+// ===============================================
+
+const WEB_APP_URL = "https://smartshopperrn.vercel.app/"; 
+const REPO_URL = "https://github.com/ammaar0x01/react_native_smart_shopper";
+const GITHUB_URL = "https://github.com/ammaar0x01/";
 
 const SHOPPING_STORAGE_KEY = '@shopping_lists_storage';
 const NOTES_STORAGE_KEY = '@notes_app_data';
@@ -218,8 +226,38 @@ export default function SettingsScreen() {
     }
   };
 
+
+  // ---newer
+  const openExternalLink = async (url: string, label: string) => {
+  try {
+    if (Platform.OS === "web" && typeof window !== "undefined") {
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    const supported = await Linking.canOpenURL(url);
+    if (supported) {
+      await Linking.openURL(url);
+    } else {
+      Alert.alert("Cannot open link", `Unable to open ${label}: ${url}`);
+    }
+  } catch (error) {
+    console.error(`Failed to open ${label}`, error);
+    Alert.alert("Link error", `Could not open ${label}. Please try again.`);
+  }
+};
+
+  // -------------------------------------------------------
+
+
   return (
-    <ScrollView 
+
+    <>
+    <Head>
+            <title>Settings</title>
+          </Head>
+    
+  <ScrollView 
       style={[styles.container, { paddingHorizontal: horizontalPadding }]} 
       contentContainerStyle={styles.scrollContent}
       showsVerticalScrollIndicator={false}
@@ -271,18 +309,110 @@ export default function SettingsScreen() {
 
         <View style={styles.actionButtonsRow}>
           <Pressable style={styles.exportButton} onPress={handleExportData}>
-            <Ionicons name="download-outline" size={18} color="#FFFFFF" style={{ marginRight: 8 }} />
+            <Ionicons name="share-outline" size={18} color="#FFFFFF" style={{ marginRight: 8 }} />
             <Text style={styles.exportButtonText}>Export Data</Text>
           </Pressable>
 
           <Pressable style={styles.importButton} onPress={handleImportData}>
-            <Ionicons name="cloud-upload-outline" size={18} color="#1F2937" style={{ marginRight: 8 }} />
+            <Ionicons name="download-outline" size={18} color="#1F2937" style={{ marginRight: 8 }} />
             <Text style={styles.importButtonText}>Import Data</Text>
           </Pressable>
         </View>
       </View>
 
+{/* App & Repository Links Section */}
+<View style={styles.sectionCard}>
+  <View style={styles.sectionHeaderRow}>
+    <Text style={styles.sectionTitle}>Web-App & Source Code</Text>
+  </View>
+  <Text style={styles.sectionDesc}>
+    Access the web version from any browser or inspect the open-source codebase
+    on GitHub.
+  </Text>
 
+  <View style={styles.linksList}>
+    {/* --- link1 */}
+    <Pressable
+      style={({ pressed }) => [
+        styles.linkRowItem,
+        pressed && styles.buttonPressed,
+      ]}
+      onPress={() => openExternalLink(WEB_APP_URL, "Web App")}
+      accessibilityRole="link"
+      accessibilityLabel="Open Web App"
+    >
+      <View style={[styles.linkIconWrap, { backgroundColor: "#DCFCE7" }]}>
+        <Ionicons name="globe-outline" size={20} color="#15803D" />
+      </View>
+
+      <View style={styles.linkTextGroup}>
+        <Text style={styles.linkTitle}>Web App</Text>
+        <Text style={styles.linkSubtitle} numberOfLines={1}>
+          {/* {WEB_APP_URL.replace(/^https?:\/\//, "")} */}
+          {WEB_APP_URL}
+        </Text>
+      </View>
+
+      <Ionicons name="open-outline" size={18} color="#6B7280" />
+    </Pressable>
+
+    {/* --- link2 */}
+    <Pressable
+      style={({ pressed }) => [
+        styles.linkRowItem,
+        styles.linkRowItemLast,
+        pressed && styles.buttonPressed,
+      ]}
+      onPress={() => openExternalLink(REPO_URL, "GitHub Repository")}
+      accessibilityRole="link"
+      accessibilityLabel="Open GitHub Repository"
+    >
+      <View style={[styles.linkIconWrap, { backgroundColor: "#F3F4F6" }]}>
+        <Ionicons name="logo-github" size={20} color="#111827" />
+      </View>
+
+      <View style={styles.linkTextGroup}>
+        <Text style={styles.linkTitle}>GitHub Repository</Text>
+        <Text style={styles.linkSubtitle} numberOfLines={1}>
+          {REPO_URL}
+        </Text>
+      </View>
+
+      <Ionicons name="open-outline" size={18} color="#6B7280" />
+    </Pressable>
+
+    {/* --- link3 */}
+    <Pressable
+      style={({ pressed }) => [
+        styles.linkRowItem,
+        styles.linkRowItemLast,
+        pressed && styles.buttonPressed,
+      ]}
+      onPress={() => openExternalLink(GITHUB_URL, "GitHub Profile")}
+      accessibilityRole="link"
+      accessibilityLabel="Open GitHub Profile"
+    >
+      <View style={[styles.linkIconWrap, { backgroundColor: "#F3F4F6" }]}>
+        <Ionicons name="logo-github" size={20} color="#111827" />
+      </View>
+
+      <View style={styles.linkTextGroup}>
+        <Text style={styles.linkTitle}>GitHub Profile</Text>
+        <Text style={styles.linkSubtitle} numberOfLines={1}>
+          {GITHUB_URL}
+        </Text>
+      </View>
+
+      <Ionicons name="open-outline" size={18} color="#6B7280" />
+      {/* <Ionicons name="arrow-forward-outline" size={18} color="#6B7280" /> */}
+      {/* <Ionicons name="chevron-forward" size={18} color="#6B7280" /> */}
+    </Pressable>
+  </View>
+</View>
+
+
+
+{/* === MODALS === */}
       {/* --- Combobox Modal Selection */}
       <Modal
         animationType="slide"
@@ -361,10 +491,63 @@ export default function SettingsScreen() {
       </Modal>
 
     </ScrollView>
+
+    </>
+  
   );
 }
 
 const styles = StyleSheet.create({
+
+   // --- newer 
+    buttonPressed: {
+    opacity: 0.85,
+  },
+
+linksList: {
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 12,
+    backgroundColor: "#F9FAFB",
+    overflow: "hidden",
+  },
+  linkRowItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 13,
+    paddingHorizontal: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E7EB",
+    gap: 12,
+  },
+  linkRowItemLast: {
+    borderBottomWidth: 0,
+  },
+  linkIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  linkTextGroup: {
+    flex: 1,
+  },
+  linkTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    color: "#111827",
+  },
+  linkSubtitle: {
+    fontSize: 12,
+    color: "#6B7280",
+    marginTop: 2,
+  },
+
+  // ---
+
+
+
   // === LAYOUT 
     container: GlobalStyles.mainContainer, 
   

@@ -318,13 +318,13 @@ export default function Layout() {
                 ))}
               </View>
 
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 // onPress={() => router.back()}
                 onPress={() => router.push("/landing" as any)}
                 style={{ padding: 10, borderRadius: 12 }}
               >
                 <Octicons name="arrow-left" size={22} color="white" />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
           )}
 

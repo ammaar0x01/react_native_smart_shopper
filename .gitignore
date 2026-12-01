@@ -47,6 +47,8 @@ example
 
 
 # --- 
+.temp 
+.trash 
 _trash 
 .claude 
 .vscode

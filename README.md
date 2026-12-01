@@ -1,8 +1,9 @@
 # Smart Shopper 
-- Started: 2026-10-26
-- Updated: 2026-11-11
-- Version: 1.0.0
-- Status: work-in-progress
+- Started:           2026-10-26
+- Updated:           2026-11-11
+- Dev Version:       0.4
+- Realese Version:   1.0.0
+- Status:            work-in-progress
 ---
 
 ## Notes

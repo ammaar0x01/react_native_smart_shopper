@@ -12,15 +12,13 @@ import {
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Head from "expo-router/head";
 
 import { heroImage } from "@/images/hero.jpeg"
 import { heroImg } from "@/images/hero.webp"
 import { BrandLogo } from "@/components/brand-logo"
 import { HoverPressable } from "@/components/hover-pressable"
-
-
-// import "hero.jpeg" from "@/images";
-// --------------------------------------------
+// =======================================================
 
 
 export default function LandingScreen() {
@@ -29,7 +27,12 @@ export default function LandingScreen() {
   const isDesktop = width >= 768;
 
   return (
-    <View style={styles.container}>
+    <>
+    <Head>
+        <title>Smart Shopper</title>
+      </Head>
+
+<View style={styles.container}>
       {/* Sticky navbar */}
       <View
         style={[
@@ -246,6 +249,9 @@ export default function LandingScreen() {
       </View>
       </ScrollView>
     </View>
+
+    </>
+    
   );
 }
 
